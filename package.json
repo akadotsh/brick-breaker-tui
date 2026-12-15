@@ -1,0 +1,8 @@
+{
+  "name": "brick-breaker-tui",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node app.ts", "test": "node --test game.test.ts" },
+  "dependencies": { "tui": "0.5.2" }
+}
