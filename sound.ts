@@ -1,10 +1,12 @@
 import { spawn, type ChildProcess } from "node:child_process"
-import { fileURLToPath } from "node:url"
+import { dirname, join } from "node:path"
 import type { Impact } from "./game.ts"
 
 export const available = process.platform === "darwin"
 export let muted = !available || !!process.env.SSH_CONNECTION
 const voices = new Set<ChildProcess>()
+// ScriptC freezes import.meta.dirname at build time. Ship sounds beside the binary.
+const root = process.argv[0] === "scriptc" ? dirname(process.execPath) : import.meta.dirname
 
 export function toggleSound() {
   if (!available) return
@@ -15,7 +17,7 @@ export function toggleSound() {
 
 export function play(cue: Impact | "launch") {
   if (muted || voices.size >= 4) return
-  const path = fileURLToPath(new URL(`./sounds/${cue}.wav`, import.meta.url))
+  const path = join(root, "sounds", `${cue}.wav`)
   const voice = spawn("/usr/bin/afplay", [path], { stdio: "ignore" })
   voices.add(voice)
   voice.on("error", () => {

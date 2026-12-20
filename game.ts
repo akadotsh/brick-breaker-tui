@@ -49,7 +49,7 @@ function levelState(
   grid: ReturnType<typeof brickGrid>,
 ) {
   const bricks = levels[level - 1].flatMap((row, i) =>
-    [...row].flatMap((cell, j) =>
+    row.split("").flatMap((cell, j) =>
       cell === "0"
         ? []
         : [
